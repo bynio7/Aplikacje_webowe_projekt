@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giełda</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Kolumna 1: czat / mechaniki -->
+  <section class="column">
+    <nav>
+      <button type="button" id="tab-chat" aria-pressed="true">Czat</button>
+      <button type="button" id="tab-rules" aria-pressed="false">Mechaniki</button>
+    </nav>
+    <div id="chat" class="fill">
+      <ul id="messages" class="scroll"></ul>
+      <form id="chat-form">
+        <input name="text" maxlength="300" required autocomplete="off" aria-label="Wiadomość">
+        <button>Wyślij</button>
+        <p class="error" role="alert"></p>
+      </form>
+    </div>
+    <article id="rules" class="scroll" hidden>
+      <!-- ===== OPIS MECHANIK: EDYTUJ TUTAJ ===== -->
+      <h2>Mechaniki gry</h2>
+      <p>Tu wpisz opis mechanik.</p>
+      <!-- ===== KONIEC OPISU ===== -->
+    </article>
+  </section>
+
+  <!-- Kolumna 2: oferty -->
+  <main class="column">
+    <h2>Oferty</h2>
+    <p id="connection" class="error" role="status"></p>
+    <p id="no-auctions" class="muted">Brak aktywnych ofert.</p>
+    <div id="auctions" class="scroll"></div>
+  </main>
+
+  <!-- Kolumna 3: konto -->
+  <aside class="column scroll">
+    <div id="view-guest">
+      <h2>Logowanie</h2>
+      <form id="login-form">
+        <label>Nick <input name="nick" required autocomplete="username" maxlength="64"></label>
+        <label>Hasło <input name="password" type="password" required autocomplete="current-password" maxlength="128"></label>
+        <button>Zaloguj</button>
+        <p class="error" role="alert"></p>
+      </form>
+      <button type="button" id="open-register">Rejestracja</button>
+      <button type="button" id="show-admin">Admin</button>
+    </div>
+
+    <div id="view-admin-login" hidden>
+      <h2>Logowanie admina</h2>
+      <form id="admin-login-form">
+        <label>Login <input name="nick" required maxlength="64"></label>
+        <label>Hasło <input name="password" type="password" required maxlength="128"></label>
+        <button>Zaloguj jako admin</button>
+        <p class="error" role="alert"></p>
+      </form>
+      <button type="button" id="hide-admin">Wróć</button>
+    </div>
+
+    <div id="view-player" hidden>
+      <h2 id="player-nick"></h2>
+      <p>Stan konta: <strong id="points"></strong> pkt</p>
+      <h3>Inventory</h3>
+      <p id="empty-inventory" class="muted">Brak akcji.</p>
+      <ul id="inventory"></ul>
+      <button type="button" class="logout">Wyloguj</button>
+    </div>
+
+    <div id="view-admin" hidden>
+      <h2>Panel admina</h2>
+      <form id="auction-form">
+        <label>Cena wywoławcza <input name="start_price" type="number" min="1" step="1" value="100" required></label>
+        <label>Czas trwania (minuty) <input name="duration_min" type="number" min="1" max="10080" step="1" value="10" required></label>
+        <label>Liczba sztuk <input name="quantity" type="number" min="1" max="100" step="1" value="1" required></label>
+        <button>Wystaw akcje specjalne</button>
+        <p class="error" role="alert"></p>
+        <p id="auction-result" role="status"></p>
+      </form>
+      <button type="button" class="logout">Wyloguj</button>
+    </div>
+  </aside>
+
+  <!-- showModal() natywnie blokuje tło (klik, Tab, czytniki ekranu); Esc zamyka -->
+  <dialog id="register-dialog" aria-labelledby="register-title">
+    <h2 id="register-title">Rejestracja</h2>
+    <form id="register-form">
+      <label>Nick <input name="nick" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" autocomplete="username"></label>
+      <label>Hasło <input name="password" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label>
+      <p class="muted">Min. 12 znaków, wielka litera, mała litera, cyfra i znak specjalny.</p>
+      <button>Zarejestruj</button>
+      <button type="button" id="close-register">Anuluj</button>
+      <p class="error" role="alert"></p>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
